@@ -1,0 +1,23 @@
+apiVersion: kaptain.org/1.39
+kind: docker-build-retag
+
+spec:
+  global:
+    release:
+      versioning:
+        maxParts: '4'
+        strategy: file-pattern-match
+        patternType: custom
+        source:
+          subPath: kaptainpm/final
+          fileName: KaptainPM.yaml
+          pattern: '^[[:space:]]*sourceTag:[[:space:]]*[''"]?([0-9]+\.[0-9]+\.[0-9]+)@sha256:[0-9a-f]{64}[''"]?$'
+          prefixParts: '3'
+  main:
+    docker:
+      platform: linux/amd64,linux/arm64
+      retag:
+        sourceRegistry: docker.io
+        sourceNamespace: library
+        sourceImageName: registry
+        sourceTag: '3.1.5@sha256:b16f50434f3fc0f545c4b340b166b0d80f229c027859729bff1407396d006586'
